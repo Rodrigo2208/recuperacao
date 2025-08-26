@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PWA Simples</title>
+
+  <!-- Manifesto -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Cor da barra do navegador -->
+  <meta name="theme-color" content="#008080" />
+
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 2rem;
+    }
+    h1 {
+      color: #008080;
+    }
+    button {
+      padding: 10px 20px;
+      background: #008080;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #006666;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Meu PWA Simples</h1>
+  <p>Trabalho de recuperação</p>
+  <button onclick="alert('Você é foda!!!')">Clique aqui para distribuir 2 pontos</button>
+
+  <script>
+    // Registrar o Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('Service Worker registrado!'))
+        .catch(err => console.log('Erro no Service Worker:', err));
+    }
+  </script>
+</body>
+</html>
